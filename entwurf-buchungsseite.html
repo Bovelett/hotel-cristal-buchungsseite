@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zimmer reservieren | Hotel Cristal Braunwald (Entwurf)</title>
+<link rel="stylesheet" href="cristal-buchung.css">
+<style>
+body{margin:0;background:#fff;font-family:"Poppins",Arial,sans-serif}
+html{background:#153459}
+
+.sim-form{background:#153459;color:#fff}
+.sim-in{max-width:75rem;margin:0 auto;padding:1.1rem 1.25rem 1.2rem;display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:flex-end}
+.sim-in label{display:flex;flex-direction:column;gap:.4rem;font-size:14px;text-transform:uppercase;flex:0 1 13rem}
+.sim-in label.sim-w{flex:1 1 22rem}
+.sim-f{background:#fff;color:#153459;text-transform:none;padding:.55rem .6rem;font-size:15px;display:flex;justify-content:space-between}
+.sim-btn{background:#4054B2;color:#fff;font-weight:700;font-size:14px;padding:.85rem 1.4rem;margin-left:auto}
+.sim-rest{max-width:75rem;margin:0 auto;padding:3rem 1.25rem;min-height:9rem;display:flex;align-items:center;justify-content:center}
+.sim-rest span{border:2px dashed #b9c3cf;color:#5a6b80;padding:1.25rem 2rem;font-size:15px}
+@media (max-width:600px){.sim-in label{flex:1 1 100%}.sim-btn{margin-left:0;width:100%;text-align:center}}
+
+.sim-form{padding:0 1.25rem}
+.sim-in{max-width:60rem;padding:1.5rem clamp(1.25rem,4vw,3rem) 1.75rem}
+</style></head><body>
+<!-- Hotel Cristal: Inhalt für den Kundenkopf (.client-header) der Buchungsseite -->
+<header class="cristal-kopf">
+  <div class="cristal-kopf__leiste">
+    <a class="cristal-kopf__logo" href="https://hotel-cristal.ch/">
+      <img src="hotel-cristal-logo-blau.svg" width="220" height="83" alt="Hotel Cristal Braunwald, zur Website">
+    </a>
+    <a class="cristal-kopf__zurueck" href="https://hotel-cristal.ch/"><span aria-hidden="true">← </span>Zurück zur Website</a>
+  </div>
+</header>
+<div class="cristal-intro">
+  <div class="cristal-intro__innen">
+    <p class="cristal-label">Hotel Cristal Braunwald</p>
+    <h1 class="cristal-titel">Zimmer reservieren</h1>
+    <p class="cristal-hinweis">Sie befinden sich auf der externen Buchungsseite des Hotels Cristal.</p>
+  </div>
+</div>
+
+<!-- ===== Platzhalter: Buchungsformular der Buchungsmaschine (unverändert) ===== -->
+<main class="sim-main">
+<form class="sim-form" onsubmit="return false">
+  <div class="sim-in">
+    <label>Anreise<span class="sim-f">18.01.2027</span></label>
+    <label>Abreise<span class="sim-f">20.01.2027</span></label>
+    <label class="sim-w">Zimmer und Gäste<span class="sim-f">1 Zimmer 1 Erwachsene 0 Kinder <b>⌄</b></span></label>
+    <span class="sim-btn">ZIMMER SUCHEN</span>
+  </div>
+</form>
+</main>
+<footer>
+<!-- Hotel Cristal: Inhalt für den Fussbereich der Buchungsseite (im bestehenden <footer>) -->
+<div class="cristal-fuss">
+  <div class="cristal-fuss__innen">
+    <img class="cristal-fuss__logo" src="hotel-cristal-logo-weiss.svg" width="180" height="68" alt="">
+    <address>
+      Hotel Cristal<br>
+      Hüttenbergstrasse 6<br>
+      8784 Braunwald<br>
+      <a href="tel:+41556431045">+41 55 643 10 45</a><br>
+      <a href="mailto:info@hotel-cristal.ch">info@hotel-cristal.ch</a>
+    </address>
+    <nav aria-label="Hotel Cristal">
+      <ul>
+        <li><a href="https://hotel-cristal.ch/">Zur Website</a></li>
+        <li><a href="https://hotel-cristal.ch/impressum/">Impressum</a></li>
+        <li><a href="https://hotel-cristal.ch/datenschutz/">Datenschutz</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+</footer>
+</body></html>

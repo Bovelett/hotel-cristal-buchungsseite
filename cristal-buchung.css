@@ -1,0 +1,147 @@
+/* Hotel Cristal Braunwald: Kopf- und Fussbereich der Buchungsseite
+   Alle Klassen beginnen mit "cristal-", damit nichts mit der Buchungsmaschine kollidiert.
+   Schriften selbst hosten (OFL-Lizenz), keine Google-Fonts-Einbindung (Datenschutz). */
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/poppins-500-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/poppins-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/poppins-600-latin.woff2") format("woff2");
+}
+
+:root {
+  --cristal-blau: #153459;      /* Text, Fussbereich */
+  --cristal-gletscher: #4054B2; /* Label, Fokus auf hell */
+  --cristal-grund: #FAF8F4;     /* gebrochenes Weiss */
+  --cristal-weiss: #FFFFFF;
+  --cristal-breite: 75rem;      /* 1200px, wie das Buchungsformular */
+}
+
+/* ---------- Kopf ---------- */
+.cristal-kopf,
+.cristal-intro,
+.cristal-fuss {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 1.125rem;          /* 18px */
+  line-height: 1.6;
+  color: var(--cristal-blau);
+  box-sizing: border-box;
+}
+.cristal-kopf *, .cristal-intro *, .cristal-fuss * { box-sizing: inherit; }
+
+.cristal-kopf {
+  background: var(--cristal-weiss);
+}
+.cristal-kopf__leiste {
+  max-width: var(--cristal-breite);
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+.cristal-kopf__logo { display: inline-block; line-height: 0; }
+.cristal-kopf__logo img { display: block; width: 13.75rem; height: auto; } /* 220px */
+
+.cristal-kopf__zurueck,
+.cristal-fuss a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.cristal-kopf__zurueck { font-weight: 600; }
+.cristal-kopf__zurueck:hover,
+.cristal-fuss a:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Einleitung (zwischen Kopf und Formular) ---------- */
+.cristal-intro {
+  /* Sommerfoto als Hintergrund, Text nie auf dem Foto, sondern in der Karte */
+  background: var(--cristal-blau) url("hotel-cristal-sommer.jpg") center / cover no-repeat;
+  padding: clamp(11rem, 28vw, 20rem) 1.25rem 0;
+}
+.cristal-intro__innen {
+  max-width: 60rem;               /* gleiche Breite wie das Formular darunter */
+  margin: 0 auto;
+  background: var(--cristal-grund);
+  padding: 2.25rem clamp(1.25rem, 4vw, 3rem) 2rem;
+}
+.cristal-label {
+  margin: 0 0 0.75rem;
+  color: var(--cristal-gletscher);
+  font-size: 1rem;              /* 16px */
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.55em;
+}
+.cristal-titel {
+  margin: 0 0 0.75rem;
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.02rem;
+  color: var(--cristal-blau);
+}
+.cristal-hinweis {
+  margin: 0;
+  max-width: 40em;
+}
+
+/* ---------- Fuss ---------- */
+.cristal-fuss {
+  background: var(--cristal-blau);
+  color: var(--cristal-weiss);
+  padding: 1.5rem 1.25rem 0;   /* Abstand zum Formular, Linie auf Inhaltsbreite */
+}
+.cristal-fuss__innen {
+  max-width: calc(var(--cristal-breite) - 2.5rem); /* gleiche Kante wie der Kopf */
+  margin: 0 auto;
+  padding: 2.5rem 0 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.4); /* dünne Trennlinie zum Formular, dekorativ */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 4rem;
+  align-items: flex-start;
+}
+.cristal-fuss__logo { display: block; width: 11.25rem; height: auto; } /* 180px */
+.cristal-fuss address { font-style: normal; margin: 0; }
+.cristal-fuss ul { list-style: none; margin: 0; padding: 0; }
+.cristal-fuss li + li { margin-top: 0.25rem; }
+
+/* ---------- Fokus ---------- */
+.cristal-kopf a:focus-visible,
+.cristal-intro a:focus-visible {
+  outline: 3px solid var(--cristal-gletscher);
+  outline-offset: 3px;
+}
+.cristal-fuss a:focus-visible {
+  outline: 3px solid var(--cristal-weiss);
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .cristal-kopf a:focus-visible,
+  .cristal-intro a:focus-visible,
+  .cristal-fuss a:focus-visible { outline-color: Highlight; }
+}
